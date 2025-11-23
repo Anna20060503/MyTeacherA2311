@@ -42,5 +42,7 @@
             android:name=".TeacherProfileActivity"
             android:exported="false" />
 
+        <activity android:name=".ProfileActivity" />
+
     </application>
 </manifest>

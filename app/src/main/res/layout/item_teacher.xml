@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_teacher_item"
+    android:orientation="vertical"
+    android:padding="12dp">
+
+    <TextView
+        android:id="@+id/tvNameItem"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Имя преподавателя"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:textColor="#212121" />
+
+    <TextView
+        android:id="@+id/tvPositionItem"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Должность"
+        android:textSize="14sp"
+        android:textColor="#616161"
+        android:layout_marginTop="2dp" />
+
+    <TextView
+        android:id="@+id/tvDepartmentItem"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Кафедра"
+        android:textSize="14sp"
+        android:textColor="#757575" />
+
+</LinearLayout>

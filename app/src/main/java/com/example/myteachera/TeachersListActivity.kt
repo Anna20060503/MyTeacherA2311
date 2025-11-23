@@ -2,8 +2,8 @@ package com.example.myteachera
 
 import android.content.Intent
 import android.os.Bundle
-import android.widget.ArrayAdapter
 import android.widget.ListView
+import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 
 class TeachersListActivity : AppCompatActivity() {
@@ -12,17 +12,17 @@ class TeachersListActivity : AppCompatActivity() {
         setContentView(R.layout.activity_teachers_list)
 
         val userData = UserData(this)
-        val userGroup = userData.getUserGroup()
+        val userGroup = userData.getUserGroup()  // например "411ис"
 
         val teachers = TeachersRepository.getTeachersForGroup(userGroup)
 
+        val tvGroupName: TextView = findViewById(R.id.tvGroupName)
+        tvGroupName.text = "Преподаватели группы $userGroup"
+
         val listView: ListView = findViewById(R.id.teachersListView)
-        val teacherNames = teachers.map { it.name }
+        listView.adapter = TeachersAdapter(this, teachers)
 
-        val adapter = ArrayAdapter(this, android.R.layout.simple_list_item_1, teacherNames)
-        listView.adapter = adapter
-
-        listView.setOnItemClickListener { parent, view, position, id ->
+        listView.setOnItemClickListener { _, _, position, _ ->
             val selectedTeacher = teachers[position]
             val intent = Intent(this, TeacherProfileActivity::class.java)
             intent.putExtra("teacher_id", selectedTeacher.id)

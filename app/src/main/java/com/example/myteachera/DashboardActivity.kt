@@ -4,7 +4,6 @@ import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
 import android.widget.TextView
-import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 
 class DashboardActivity : AppCompatActivity() {
@@ -17,9 +16,8 @@ class DashboardActivity : AppCompatActivity() {
 
         userData = UserData(this)
 
-        // Исправьте getUserFid на getUserFio
         val email = intent.getStringExtra("email") ?: userData.getUserEmail()
-        val fio = intent.getStringExtra("fio") ?: userData.getUserFio() // ← ИСПРАВЛЕНО
+        val fio = intent.getStringExtra("fio") ?: userData.getUserFio()
         val group = intent.getStringExtra("group") ?: userData.getUserGroup()
 
         val tvWelcome: TextView = findViewById(R.id.tvWelcome)
@@ -37,17 +35,26 @@ class DashboardActivity : AppCompatActivity() {
             finish()
         }
 
+        // Переход в профиль пользователя
         btnProfile.setOnClickListener {
-            Toast.makeText(this, "Профиль пользователя", Toast.LENGTH_SHORT).show()
+            val intent = Intent(this, ProfileActivity::class.java)
+            intent.putExtra(ProfileActivity.EXTRA_USER_NAME, fio)
+            intent.putExtra(ProfileActivity.EXTRA_USER_GROUP, group)
+            intent.putExtra(ProfileActivity.EXTRA_USER_EMAIL, email)
+            startActivity(intent)
         }
 
+        // Список моих преподавателей
         btnMyTeachers.setOnClickListener {
             val intent = Intent(this, TeachersListActivity::class.java)
             startActivity(intent)
         }
 
+        // Пока расписание не реализовано
         btnSchedule.setOnClickListener {
-            Toast.makeText(this, "Расписание", Toast.LENGTH_SHORT).show()
+            // здесь потом можно открыть Activity с расписанием
+            // сейчас можно оставить тост или убрать
+            // Toast.makeText(this, "Расписание", Toast.LENGTH_SHORT).show()
         }
     }
 }
