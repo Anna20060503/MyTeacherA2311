@@ -5,6 +5,7 @@ import android.widget.*
 import androidx.appcompat.app.AppCompatActivity
 
 class TeacherProfileActivity : AppCompatActivity() {
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_teacher_profile)
@@ -30,11 +31,14 @@ class TeacherProfileActivity : AppCompatActivity() {
         val tvSocialLinks = findViewById<TextView>(R.id.tvSocialLinks)
         val tvSubjects = findViewById<TextView>(R.id.tvSubjects)
 
+        val tvSchedule = findViewById<TextView>(R.id.tvSchedule)
+
         val ratingBar = findViewById<RatingBar>(R.id.ratingBar)
         val etReview = findViewById<EditText>(R.id.etReview)
         val btnSendReview = findViewById<Button>(R.id.btnSendReview)
         val tvReviews = findViewById<TextView>(R.id.tvReviews)
 
+        // ---- данные преподавателя ----
         tvTeacherName.text = teacher.name
         tvPosition.text = "Должность: ${teacher.position}"
         tvDepartment.text = "Кафедра: ${teacher.department}"
@@ -56,13 +60,26 @@ class TeacherProfileActivity : AppCompatActivity() {
         }
         tvSubjects.text = subjectsText
 
+        // ---- расписание преподавателя ----
+        val schedule = TeacherScheduleRepository.getScheduleForTeacher(teacher.id)
+        tvSchedule.text = if (schedule.isEmpty()) {
+            "Нет данных"
+        } else {
+            schedule.joinToString("\n") { "${it.day}: ${it.time}" }
+        }
+
+        // ---- отзывы ----
         fun updateReviews() {
             val reviews = TeachersRepository.getReviewsForTeacher(teacher.id)
             tvReviews.text = if (reviews.isEmpty()) {
                 "Пока нет отзывов"
             } else {
-                reviews.joinToString("\n\n") {
-                    "Оценка: ${it.rating.toInt()} ★\n${it.text}"
+                reviews.joinToString("\n\n") { review ->
+                    if (review.rating > 0f) {
+                        "Оценка: ${review.rating.toInt()} ★\n${review.text}"
+                    } else {
+                        review.text
+                    }
                 }
             }
         }
@@ -73,12 +90,13 @@ class TeacherProfileActivity : AppCompatActivity() {
             val rating = ratingBar.rating
             val text = etReview.text.toString().trim()
 
-            if (rating == 0f || text.isEmpty()) {
-                Toast.makeText(this, "Поставьте оценку и напишите отзыв", Toast.LENGTH_SHORT).show()
+            if (text.isEmpty()) {
+                Toast.makeText(this, "Напишите отзыв", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
 
             TeachersRepository.addReview(teacher.id, rating, text)
+
             ratingBar.rating = 0f
             etReview.text.clear()
             updateReviews()

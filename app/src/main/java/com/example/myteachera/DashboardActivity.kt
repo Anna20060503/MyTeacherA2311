@@ -35,7 +35,7 @@ class DashboardActivity : AppCompatActivity() {
             finish()
         }
 
-        // Переход в профиль пользователя
+        // Профиль пользователя
         btnProfile.setOnClickListener {
             val intent = Intent(this, ProfileActivity::class.java)
             intent.putExtra(ProfileActivity.EXTRA_USER_NAME, fio)
@@ -50,11 +50,10 @@ class DashboardActivity : AppCompatActivity() {
             startActivity(intent)
         }
 
-        // Пока расписание не реализовано
+        // Расписание моей группы
         btnSchedule.setOnClickListener {
-            // здесь потом можно открыть Activity с расписанием
-            // сейчас можно оставить тост или убрать
-            // Toast.makeText(this, "Расписание", Toast.LENGTH_SHORT).show()
+            val intent = Intent(this, ScheduleActivity::class.java)
+            startActivity(intent)
         }
     }
 }

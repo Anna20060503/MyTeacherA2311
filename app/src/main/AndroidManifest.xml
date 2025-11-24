@@ -43,6 +43,7 @@
             android:exported="false" />
 
         <activity android:name=".ProfileActivity" />
+        <activity android:name=".ScheduleActivity" />
 
     </application>
 </manifest>
